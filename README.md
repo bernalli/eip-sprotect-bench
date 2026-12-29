@@ -1,31 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # EIP-SPROTECT — Frame-Scoped `SSTORE` Write Firewall
 
-A smart account that runs a module through `DELEGATECALL` gives that module write access to its storage, including owner and recovery settings. SPROTECT proposes a way to make selected slots read-only for nested calls until the declaring call returns. This repository contains the draft specification, test vectors, and performance measurements from one execution client.
+EIP-SPROTECT proposes a frame-scoped `SSTORE` write firewall as a Core Ethereum EIP. An EVM call frame uses `SPROTECT(first, last)` to mark an inclusive range of its account's persistent storage slots read-only for descendant frames. A descendant that attempts an `SSTORE` to a protected slot in that account halts, including when it re-enters the account. The declaration leaves the declaring frame's write permissions intact and expires when that frame exits.
 
-The `revm` prototype passed nine benchmark checks with two warnings. Gas prices remain provisional pending cross-client measurements.
+By Samuele Martinalli (@bernalli).
 
 ## Contents
 
 | Path | Role |
 | --- | --- |
-| [`EIP-SPROTECT.md`](EIP-SPROTECT.md) | Core EIP draft (`CC0-1.0`) with a provisional gas schedule and required client benchmarks |
-| [`bench-sprotect/`](bench-sprotect/) | Standalone zero-dependency Rust 2021 crate implementing the interval table (append-only stack per account, O(1) watermark frame entry/exit, sorted index with binary search, depth cap) and hot-path micro-benchmark |
-| [`bench-harness/`](bench-harness/) | Offline Python stdlib `B0`-`B4` `revm`/Criterion benchmark gate and deterministic Markdown, CSV, and JSON report emitter |
-| [`revm-bench-v120/`](revm-bench-v120/) | Full `B0`–`B4` evaluation on `bluealloy/revm v120` (`6b2e655b`, `SpecId::OSAKA`, opcode `0xae`, Apple M1 Pro, `11` rounds + `31` paired ABBA): patch, raw `summary.json`, `verdict.json`, `report.md`, `report.csv` (`9/9` PASS, provisional `20`-gas surcharge / `8` ranges) |
-| [`check_eip_sprotect.py`](check_eip_sprotect.py) | Offline Python stdlib conformance checker (EIP-1 frontmatter, section order, CC0 footer, cross-artifact constant parity, leak scan) + executable reference state machine |
+| [`EIP-SPROTECT.md`](EIP-SPROTECT.md) | Core EIP draft with opcode semantics, gas schedule, and required client benchmarks |
+| [`bench-sprotect/`](bench-sprotect/) | Zero-dependency Rust interval table with O(1) frame entry and exit, a mini-interpreter, and micro-benchmarks |
+| [`bench-harness/`](bench-harness/) | Offline Python tooling for `revm` and Criterion benchmarks, with Markdown, CSV, and JSON reports |
+| [`revm-bench-v120/`](revm-bench-v120/) | `revm` prototype patch, raw measurements, and benchmark reports |
+| [`check_eip_sprotect.py`](check_eip_sprotect.py) | EIP-1 conformance checker and executable reference model |
 | [`test_check_eip_sprotect.py`](test_check_eip_sprotect.py) | Conformance and reference state-machine tests |
 | [`eest-vectors/sprotect_vectors.json`](eest-vectors/sprotect_vectors.json) | 52 CC0-1.0 fixtures covering all 22 numbered draft cases, including contract creation, refund rollback and capped call gas |
 | [`generate_eest_vectors.py`](generate_eest_vectors.py) | Deterministic fixture generator with explicit expected outcomes |
 | [`check_eest_vectors.py`](check_eest_vectors.py) | Differential replay against Python and the Rust mini-interpreter, with [mutation tests](test_check_eest_vectors.py) |
-| [`eest-upstream-export/`](eest-upstream-export/) | CC0-1.0 exporter turning all 52 canonical vectors into EEST state-test descriptors and a pytest skeleton |
+| [`eest-upstream-export/`](eest-upstream-export/) | CC0-1.0 exporter that converts the fixtures into EEST state-test descriptors and a pytest skeleton |
 | [`REVM_BENCH_PLAN.md`](REVM_BENCH_PLAN.md) | Checklist for measuring `SPROTECT` in an `revm` fork and calibrating its gas cost |
 
-## Submission status
+## Status and security
 
-1. `bench-sprotect` and the `revm` benchmarks ([`REVM_BENCH_PLAN.md`](REVM_BENCH_PLAN.md)) are recorded on Apple Silicon (`revm v120` artifacts in [`revm-bench-v120/`](revm-bench-v120/): `9/9` gates PASS under provisional single-client caps). Cross-checks on `geth`, `nethermind`, and `besu` remain open before moving to Review.
-2. Discussion thread is live on Ethereum Magicians: [topic #31016](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016).
-3. Draft PR is open in `ethereum/EIPs`: [ethereum/EIPs#13061](https://github.com/ethereum/EIPs/pull/13061).
+The `revm` prototype passed all nine benchmark checks on Apple M1 Pro, with two warnings detailed in the [benchmark report](revm-bench-v120/report.md). The prototype is unaudited, the opcode byte is unassigned, and gas costs remain provisional pending cross-client measurements.
+
+- [Ethereum Magicians discussion](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016)
+- [Draft pull request in `ethereum/EIPs`](https://github.com/ethereum/EIPs/pull/13061)
+- [Private security reporting](SECURITY.md#reporting-a-vulnerability)
 
 ## Verification commands
 
@@ -38,13 +40,11 @@ python3 -B -m unittest discover -s . -p test_check_eip_sprotect.py -v
 
 The conformance suite contains 32 tests. The vector suite adds 16 tests, for 48 tests under full Python discovery. Four vector tests compile the Rust replay helper.
 
-The Python model exercises firewall semantics with callable contracts and symbolic creation addresses. Deep callback chains are subject to Python's recursion limit. The vector replay can also meter storage gas, call forwarding and the refund counter.
-
-Proposal and CC0 links in `EIP-SPROTECT.md` are relative to the `ethereum/EIPs` layout required by [EIP-1](https://eips.ethereum.org/EIPS/eip-1), so they do not resolve in this repository. The `discussions-to` field points to [Ethereum Magicians topic #31016](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016).
+The Python model exercises firewall semantics with callable contracts and symbolic creation addresses. Vector replay also meters storage gas, call forwarding, and refunds.
 
 ### EEST-style vectors and differential replay
 
-Run from the repository root with Python 3.9+ and `rustc` supporting Rust 2021. The checker compiles [the Rust replay test](eest-vectors/replay.rs) in a temporary directory, using only the standard library. A missing compiler, missing result or mismatch fails the check.
+Run from the repository root with Python 3.9+ and `rustc` supporting Rust 2021. The checker compiles the [Rust replay helper](eest-vectors/replay.rs) with the standard library.
 
 ```bash
 python3 -B check_eest_vectors.py
@@ -53,7 +53,7 @@ python3 -B -m unittest discover -s . -p "test_*.py" -v
 
 To regenerate the fixtures, run `python3 -B generate_eest_vectors.py`. The generator imports neither interpreter. The tests verify byte-for-byte regeneration and coverage of the draft's numbered rows.
 
-The opcode byte is still unassigned. These fixtures use a local EEST-style format with symbolic instructions and explicit pre-state, transaction frames and postconditions. They require translation before use with an execution client.
+The fixtures use symbolic instructions and explicit pre-state, transaction frames, and postconditions. Use the [EEST exporter](eest-upstream-export/) to generate state-test descriptors.
 
 - `case` selects a draft row and `id` identifies its variant. Accounts are small integer addresses. Words are unsigned hexadecimal strings. Storage and transient rows contain `[account, slot, value]` with zero entries omitted.
 - `pre.delegations` lists `[account, implementation]` pairs. Each transaction frame contains a target and code. Calls inline the selected branch as `[opcode, target, code]` and can append a requested gas cap. `CREATE` and `CREATE2` take a resolved symbolic destination and inline initcode. A creation destination has no callable inline runtime until initcode succeeds, unless it already has code as the first frame's target, a delegation account or implementation, or an account listed in optional `pre.deployed`. A repeated `CREATE2` at the same destination can exercise a collision with a successfully created account. Operands are in stack-top-first order. Falling off the end and `STOP` count as successful returns.
@@ -75,9 +75,9 @@ Both modes of `bench_sprotect` sweep `0, 1, 2, 3, 4, 6, 8` active disjoint range
 
 The Rust suite contains 29 tests (26 library tests and 3 binary tests), including the 20,000-step randomized oracle.
 
-### Recorded `revm` benchmark results
+## Downstream use case
 
-The separate `revm v120` run on an Apple M1 Pro passed 9 checks with 2 warnings. At eight ranges, some measured deltas were within layout noise. The worst single-row frame delta exceeded the gas cap used for the pooled confidence interval. See the [benchmark report](revm-bench-v120/report.md) for gas calibration and detailed results.
+A smart account can protect owner and recovery slots while running a module via `DELEGATECALL`.
 
 ## License
 
