@@ -38,7 +38,7 @@ python3 -B check_eip_sprotect.py
 python3 -B -m unittest discover -s . -p test_check_eip_sprotect.py -v
 ```
 
-The conformance suite contains 32 tests. The vector suite adds 16 tests, for 48 tests under full Python discovery. Four vector tests compile the Rust replay helper.
+The conformance suite contains 33 tests. The vector suite adds 16 tests, for 49 tests under full Python discovery. Four vector tests compile the Rust replay helper.
 
 The Python model exercises firewall semantics with callable contracts and symbolic creation addresses. Vector replay also meters storage gas, call forwarding, and refunds.
 

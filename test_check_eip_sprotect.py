@@ -203,6 +203,20 @@ class ConformanceCheckerTests(unittest.TestCase):
                 self.assertNotIn(phrase, self.eip_text)
         self.assertNotRegex(specification, r"(?i)\b(geth|reth|nethermind|besu|revm|benchmarks?)\b")
 
+    def test_rejects_transient_storage_persistence_between_transaction_frames(self) -> None:
+        correct = "Like transient storage (`TSTORE` / `TLOAD`), which is cleared between EIP-8141 transaction frames,"
+        self.assertIn(correct, self.eip_text)
+        for stale in (
+            "Unlike transient storage (`TSTORE` / `TLOAD`), which is transaction-scoped across EIP-8141 transaction frames,",
+            "Transient storage persists across\nEIP-8141 transaction frames. " + correct,
+            "Transient storage is shared between EIP-8141 transaction frames. " + correct,
+        ):
+            with self.subTest(stale=stale):
+                errors = spec.check_eip_document(self.eip_text.replace(correct, stale, 1))
+                self.assertEqual(errors, [
+                    "EIPS/eip-8592.md: transient storage is cleared between EIP-8141 transaction frames",
+                ])
+
     def test_eipw_heading_links_first_mention_and_local_refs(self) -> None:
         for old, new, diagnostic in (
             (
