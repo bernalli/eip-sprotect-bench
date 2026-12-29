@@ -1,6 +1,7 @@
 [package]
 name = "bench-sprotect"
 version = "0.1.0"
+authors = ["Samuele Martinalli (@bernalli)"]
 edition = "2021"
 license = "MIT"
 description = "Zero-dependency EVM interval table with O(1) frame transitions and micro-benchmark for EIP-SPROTECT"
