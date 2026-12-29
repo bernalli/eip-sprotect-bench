@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # `revm v120` `SPROTECT` Benchmark Artifacts
 
-This directory stores the patch, raw summary, gate verdict, and generated reports from the full `B0`–`B4` evaluation of `SPROTECT(first, last)` on `bluealloy/revm v120` (`SpecId::OSAKA`, benchmark-only opcode byte `0xae`).
+This directory stores the patch, raw summary, gate verdict, and generated reports from the full `B0`–`B4` evaluation of the [EIP-8592](../EIPS/eip-8592.md) opcode `SPROTECT(first, last)` on `bluealloy/revm v120` (`SpecId::OSAKA`, benchmark-only opcode byte `0xae`).
 
 > **Status.** Full hardware run completed on Apple M1 Pro (`11` full rounds + `31` balanced ABBA `B0`/`B1`/`B4` frame pairs): **9/9 acceptance gates PASS** (`acd_ready = true`, 2 warnings: `k8` `B3 - B4` layout noise and localized `same_account depth = 2` worst single-row frame delta `11.43 gas > 5.00 gas` pooled-CI cap). Provisional constants (`SPROTECT_GAS = 100`, `MAX_LIVE_RANGES = 8`, `SSTORE_BOUND_SURCHARGE = 20`) fall within caps on this single client (`revm v120`, Apple M1 Pro / macOS), with `k2 seq` (`19.18 gas`) close to the `20`-gas cap. Cross-checks on `geth`, `nethermind`, and `besu` remain required before the EIP leaves `Draft`.
 

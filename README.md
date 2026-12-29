@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
-# EIP-SPROTECT — Frame-Scoped `SSTORE` Write Firewall
+# EIP-8592 — Frame-Scoped `SSTORE` Write Firewall
 
-EIP-SPROTECT proposes a frame-scoped `SSTORE` write firewall as a Core Ethereum EIP. An EVM call frame uses `SPROTECT(first, last)` to mark an inclusive range of its account's persistent storage slots read-only for descendant frames. A descendant that attempts an `SSTORE` to a protected slot in that account halts, including when it re-enters the account. The declaration leaves the declaring frame's write permissions intact and expires when that frame exits.
+EIP-8592 proposes a frame-scoped `SSTORE` write firewall as a Core Ethereum EIP. An EVM call frame uses `SPROTECT(first, last)` to mark an inclusive range of its account's persistent storage slots read-only for descendant frames. A descendant that attempts an `SSTORE` to a protected slot in that account halts, including when it re-enters the account. The declaration leaves the declaring frame's write permissions intact and expires when that frame exits.
 
 By Samuele Martinalli (@bernalli).
 
@@ -9,7 +9,7 @@ By Samuele Martinalli (@bernalli).
 
 | Path | Role |
 | --- | --- |
-| [`EIP-SPROTECT.md`](EIP-SPROTECT.md) | Core EIP draft with opcode semantics, gas schedule, and required client benchmarks |
+| [`EIPS/eip-8592.md`](EIPS/eip-8592.md) | Core EIP draft with opcode semantics, gas schedule, and required client benchmarks |
 | [`bench-sprotect/`](bench-sprotect/) | Zero-dependency Rust interval table with O(1) frame entry and exit, a mini-interpreter, and micro-benchmarks |
 | [`bench-harness/`](bench-harness/) | Offline Python tooling for `revm` and Criterion benchmarks, with Markdown, CSV, and JSON reports |
 | [`revm-bench-v120/`](revm-bench-v120/) | `revm` prototype patch, raw measurements, and benchmark reports |
@@ -25,8 +25,8 @@ By Samuele Martinalli (@bernalli).
 
 The `revm` prototype passed all nine benchmark checks on Apple M1 Pro, with two warnings detailed in the [benchmark report](revm-bench-v120/report.md). The prototype is unaudited, the opcode byte is unassigned, and gas costs remain provisional pending cross-client measurements.
 
-- [Ethereum Magicians discussion](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016)
-- [Draft pull request in `ethereum/EIPs`](https://github.com/ethereum/EIPs/pull/13061)
+- [EIP-8592 discussion on Ethereum Magicians](https://ethereum-magicians.org/t/eip-8592-frame-scoped-sstore-write-firewall/31016)
+- [EIP-8592 draft pull request in `ethereum/EIPs`](https://github.com/ethereum/EIPs/pull/13061)
 - [Private security reporting](SECURITY.md#reporting-a-vulnerability)
 
 ## Verification commands
@@ -81,4 +81,4 @@ A smart account can protect owner and recovery slots while running a module via 
 
 ## License
 
-Code and benchmark harness are released under the [MIT License](LICENSE). The EIP specification in `EIP-SPROTECT.md`, the fixtures in `eest-vectors/sprotect_vectors.json`, and the benchmark plan are dedicated to the public domain under CC0-1.0.
+Code and benchmark harness are released under the [MIT License](LICENSE). The EIP specification in `EIPS/eip-8592.md`, the fixtures in `eest-vectors/sprotect_vectors.json`, and the benchmark plan are dedicated to the public domain under CC0-1.0.

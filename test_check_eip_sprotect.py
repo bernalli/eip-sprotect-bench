@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Conformance and executable reference state-machine tests for EIP-SPROTECT.
+"""Conformance and executable reference state-machine tests for EIP-8592.
 
 Run:
     python3 -B -m unittest discover -s . -v
@@ -41,10 +41,12 @@ DELEGATE_IMPL = 0xDE1E
 
 class ConformanceCheckerTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.eip_text = (ROOT / "EIP-SPROTECT.md").read_text(encoding="utf-8")
+        self.eip_text = (ROOT / "EIPS" / "eip-8592.md").read_text(encoding="utf-8")
 
     def test_01_workspace_conformance_passes(self) -> None:
         self.assertEqual(spec.check_workspace(ROOT), [])
+        metadata, _, _ = spec.parse_frontmatter(self.eip_text)
+        self.assertEqual((metadata or {}).get("eip"), "8592")
 
     def test_02_negative_missing_frontmatter_and_invalid_headers(self) -> None:
         no_fm = "## Abstract\nMissing frontmatter.\n"
@@ -102,7 +104,7 @@ class ConformanceCheckerTests(unittest.TestCase):
 
     def test_strict_metadata_and_sections(self) -> None:
         for old, new, diagnostic in (
-            ("---\ntitle:", "---\nextraneous: field\ntitle:", "frontmatter keys"),
+            ("---\neip:", "---\nextraneous: field\neip:", "frontmatter keys"),
             ("status: Draft\ntype: Standards Track", "type: Standards Track\nstatus: Draft", "frontmatter keys"),
             ("created: 2026-12-24", "created: 2026-02-29", "valid YYYY-MM-DD"),
             ("requires: 214", "requires: ²", "positive EIP integers"),
