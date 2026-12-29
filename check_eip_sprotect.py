@@ -114,6 +114,7 @@ _EIP_LOCAL_REF_RE = re.compile(
 _EXTERNAL_EIP_URL_RE = re.compile(r"https?://(?:eips|ercs)\.ethereum\.org/")
 _MARKDOWN_LINK_RE = re.compile(r"\[[^\]]+\]\([^)]+\)")
 _EIP_MENTION_RE = re.compile(r"\b(EIP|ERC)-([1-9][0-9]*)\b")
+_AUTHOR_RE = re.compile(r"[A-Z][A-Za-z-]+(?: [A-Z][A-Za-z-]+)+ \(@bernalli\)")
 SECURITY_CONTACT_EMAIL = "bernalli@proton.me"
 
 
@@ -202,8 +203,8 @@ def check_eip_document(text: str, label: str = "EIP-SPROTECT.md") -> list[str]:
                 errors.append(f"{label}: description must not end with a period")
 
         author = meta.get("author", "")
-        if author and author != "bernalli (@bernalli)":
-            errors.append(f"{label}: author must be bernalli (@bernalli)")
+        if author and not _AUTHOR_RE.fullmatch(author):
+            errors.append(f"{label}: author must be 'Full Name (@bernalli)'")
 
         discussion = meta.get("discussions-to", "")
         if not re.fullmatch(r"https://ethereum-magicians\.org/(?:t/(?:[\w-]+/)?[1-9][0-9]*/?)?", discussion):
