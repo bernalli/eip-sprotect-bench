@@ -114,6 +114,12 @@ _EIP_LOCAL_REF_RE = re.compile(
 _EXTERNAL_EIP_URL_RE = re.compile(r"https?://(?:eips|ercs)\.ethereum\.org/")
 _MARKDOWN_LINK_RE = re.compile(r"\[[^\]]+\]\([^)]+\)")
 _EIP_MENTION_RE = re.compile(r"\b(EIP|ERC)-([1-9][0-9]*)\b")
+_TRANSIENT_STORAGE_PERSISTENCE_RE = re.compile(
+    r"\btransient\s+storage(?:\s*\([^)]*\))?(?:,\s+which)?\s+"
+    r"(?:is\s+(?:transaction[-\s]scoped|shared|preserved)|persists|carries\s+over)\s+"
+    r"(?:across|between)\s+(?:EIP-8141\s+)?transaction\s+frames\b",
+    re.IGNORECASE,
+)
 _AUTHOR_RE = re.compile(r"[A-Z][A-Za-z-]+(?: [A-Z][A-Za-z-]+)+ \(@bernalli\)")
 SECURITY_CONTACT_EMAIL = "bernalli@proton.me"
 
@@ -266,6 +272,9 @@ def check_eip_document(text: str, label: str = "EIPS/eip-8592.md") -> list[str]:
 
     if "### Gas Cost Model" not in body:
         errors.append(f"{label}: missing '### Gas Cost Model' subsection")
+
+    if _TRANSIENT_STORAGE_PERSISTENCE_RE.search(prose):
+        errors.append(f"{label}: transient storage is cleared between EIP-8141 transaction frames")
 
     # eipw heading rules: no Markdown links inside headings.
     for line in prose.splitlines():
