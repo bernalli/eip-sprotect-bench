@@ -21,13 +21,11 @@ The `revm` prototype passed nine benchmark checks with two warnings. Gas prices 
 | [`eest-upstream-export/`](eest-upstream-export/) | CC0-1.0 exporter turning all 52 canonical vectors into EEST state-test descriptors and a pytest skeleton |
 | [`REVM_BENCH_PLAN.md`](REVM_BENCH_PLAN.md) | Checklist for measuring `SPROTECT` in an `revm` fork and calibrating its gas cost |
 
-## Submission order
+## Submission status
 
-1. Run `bench-sprotect` and, following [`REVM_BENCH_PLAN.md`](REVM_BENCH_PLAN.md), the `revm` benchmarks. Both are recorded on Apple Silicon (`revm v120` artifacts in [`revm-bench-v120/`](revm-bench-v120/): `9/9` gates PASS under provisional single-client caps); `geth`, `nethermind`, and `besu` cross-checks remain open before Review.
-2. Publish the draft text and open an Ethereum Magicians discussion post.
-3. Put the thread URL in `discussions-to` and open the Draft PR in `ethereum/EIPs`.
-
-The `revm` results are not required to post or to open a Draft PR, but they are required before the EIP moves to Review.
+1. `bench-sprotect` and the `revm` benchmarks ([`REVM_BENCH_PLAN.md`](REVM_BENCH_PLAN.md)) are recorded on Apple Silicon (`revm v120` artifacts in [`revm-bench-v120/`](revm-bench-v120/): `9/9` gates PASS under provisional single-client caps). Cross-checks on `geth`, `nethermind`, and `besu` remain open before moving to Review.
+2. Discussion thread is live on Ethereum Magicians: [topic #31016](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016).
+3. Draft PR is open in `ethereum/EIPs`: [ethereum/EIPs#13061](https://github.com/ethereum/EIPs/pull/13061).
 
 ## Verification commands
 
@@ -42,7 +40,7 @@ The conformance suite contains 32 tests. The vector suite adds 16 tests, for 48 
 
 The Python model exercises firewall semantics with callable contracts and symbolic creation addresses. Deep callback chains are subject to Python's recursion limit. The vector replay can also meter storage gas, call forwarding and the refund counter.
 
-Proposal and CC0 links in `EIP-SPROTECT.md` are relative to the `ethereum/EIPs` layout required by [EIP-1](https://eips.ethereum.org/EIPS/eip-1), so they do not resolve in this repository. Before submission, add the Ethereum Magicians discussion thread.
+Proposal and CC0 links in `EIP-SPROTECT.md` are relative to the `ethereum/EIPs` layout required by [EIP-1](https://eips.ethereum.org/EIPS/eip-1), so they do not resolve in this repository. The `discussions-to` field points to [Ethereum Magicians topic #31016](https://ethereum-magicians.org/t/new-eip-frame-scoped-sstore-write-firewall-sprotect/31016).
 
 ### EEST-style vectors and differential replay
 
