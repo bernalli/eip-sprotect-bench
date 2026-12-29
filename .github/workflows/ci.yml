@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Conformance, EEST vectors, and unit tests
+        run: |
+          python3 -B check_eip_sprotect.py
+          python3 -B check_eest_vectors.py
+          python3 -B eest-upstream-export/export_eest_suite.py --check
+          python3 -B -m unittest discover -s . -p "test_*.py" -v
+          python3 -B -m unittest discover -s bench-harness -p "test_*.py" -v
+          python3 -B -m unittest discover -s eest-upstream-export -p "test_*.py" -v
+      - name: Rust bench-sprotect release tests
+        run: |
+          cargo test --manifest-path bench-sprotect/Cargo.toml --release
