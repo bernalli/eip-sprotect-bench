@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Offline EIP-1 / eipw conformance checker and executable reference model for EIP-SPROTECT.
+"""Offline EIP-1 / eipw conformance checker and executable reference model for EIP-8592.
 
 Python 3.9+, standard library only.
 
@@ -173,7 +173,7 @@ def scan_for_leaks(
     return findings
 
 
-def check_eip_document(text: str, label: str = "EIP-SPROTECT.md") -> list[str]:
+def check_eip_document(text: str, label: str = "EIPS/eip-8592.md") -> list[str]:
     """Validate an EIP Markdown document against EIP-1 / eipw rules and leak policies."""
     errors: list[str] = []
     meta, body, fm_errors = parse_frontmatter(text)
@@ -303,12 +303,13 @@ def check_eip_document(text: str, label: str = "EIP-SPROTECT.md") -> list[str]:
 def check_workspace(root: Path) -> list[str]:
     """Run conformance, cross-artifact constant parity, and leak checks on the workspace."""
     errors: list[str] = []
-    eip_path = root / "EIP-SPROTECT.md"
+    eip_path = root / "EIPS" / "eip-8592.md"
     if not eip_path.is_file():
         return [f"missing {eip_path}"]
 
     eip_text = eip_path.read_text(encoding="utf-8")
-    errors.extend(check_eip_document(eip_text, "EIP-SPROTECT.md"))
+    eip_label = eip_path.relative_to(root).as_posix()
+    errors.extend(check_eip_document(eip_text, eip_label))
 
     is_standalone = (
         not (root / "MAGICIANS_POST.md").exists()
@@ -359,7 +360,7 @@ def check_workspace(root: Path) -> list[str]:
         m_gas_ref = re.search(rf"^{name}\s*=\s*(\d+)\b", eip_text, flags=re.MULTILINE)
         if not m_gas_table or not m_gas_ref:
             errors.append(
-                f"EIP-SPROTECT.md: {name} parameter table or reference constant not found"
+                f"{eip_label}: {name} parameter table or reference constant not found"
             )
             continue
         gas_table = int(m_gas_table.group(1))
@@ -369,7 +370,7 @@ def check_workspace(root: Path) -> list[str]:
 
     m_ranges_ref = re.search(r"^MAX_LIVE_RANGES\s*=\s*(\d+)\b", eip_text, flags=re.MULTILINE)
     if not m_ranges_ref:
-        errors.append("EIP-SPROTECT.md: MAX_LIVE_RANGES reference constant not found")
+        errors.append(f"{eip_label}: MAX_LIVE_RANGES reference constant not found")
     elif int(m_ranges_ref.group(1)) != MAX_LIVE_RANGES:
         errors.append(
             f"MAX_LIVE_RANGES mismatch: ref={m_ranges_ref.group(1)}, Python={MAX_LIVE_RANGES}"
@@ -383,7 +384,7 @@ def check_workspace(root: Path) -> list[str]:
         if not m_rust:
             errors.append("bench-sprotect/src/lib.rs: DEFAULT_MAX_LIVE_RANGES constant not found")
         if not m_eip:
-            errors.append("EIP-SPROTECT.md: MAX_LIVE_RANGES parameter table entry not found")
+            errors.append(f"{eip_label}: MAX_LIVE_RANGES parameter table entry not found")
         if m_rust and m_eip:
             rust_val = int(m_rust.group(1))
             eip_val = int(m_eip.group(1))
@@ -486,7 +487,7 @@ class AccountRecord:
 
 
 class SprotectEvm:
-    """Reference state machine implementing EIP-SPROTECT semantics."""
+    """Reference state machine implementing EIP-8592 semantics."""
 
     def __init__(
         self,
@@ -890,12 +891,12 @@ def main(argv: Iterable[str] = ()) -> int:
     root = Path(__file__).resolve().parent
     errors = check_workspace(root)
     if errors:
-        print("EIP-SPROTECT conformance check FAILED:", file=sys.stderr)
+        print("EIP-8592 conformance check FAILED:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
     print(
-        f"EIP-SPROTECT conformance check PASSED "
+        f"EIP-8592 conformance check PASSED "
         f"(frontmatter, {len(REQUIRED_SECTIONS)} canonical sections, CC0 footer, "
         f"MAX_LIVE_RANGES={MAX_LIVE_RANGES}, "
         f"SSTORE_BOUND_SURCHARGE={SSTORE_BOUND_SURCHARGE} parity, zero leaks)."

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Unit and adversarial tests for the EIP-SPROTECT B0-B4 benchmark gate harness.
+"""Unit and adversarial tests for the EIP-8592 B0-B4 benchmark gate harness.
 
 Run:
     PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s bench-harness -p "test_*.py" -v

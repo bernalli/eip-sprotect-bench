@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""B0-B4 revm/Criterion benchmark gate and ACD report emitter for EIP-SPROTECT.
+"""B0-B4 revm/Criterion benchmark gate and ACD report emitter for EIP-8592.
 
 Python 3.9+, standard library only.
 
@@ -2060,7 +2060,7 @@ def _fmt_opt(value: float | None, decimals: int = 2) -> str:
 def render_markdown(report: EvaluationReport) -> str:
     """Render deterministic Markdown suitable for Ethereum Magicians / ACD review."""
     lines: list[str] = []
-    lines.append("# EIP-SPROTECT `revm` Benchmark Gate Report")
+    lines.append("# EIP-8592 `revm` Benchmark Gate Report")
     lines.append("")
 
     if report.run_kind == "synthetic":
@@ -2514,7 +2514,7 @@ def write_safe_text(
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Evaluate B0-B4 revm/Criterion benchmarks for EIP-SPROTECT and emit "
+            "Evaluate B0-B4 revm/Criterion benchmarks for EIP-8592 and emit "
             "deterministic Markdown, CSV, and JSON gate reports."
         )
     )

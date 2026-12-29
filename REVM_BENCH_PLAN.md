@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # `revm` benchmark plan for `SPROTECT`
 
-Goal: measure the interpreter cost of `SPROTECT` and of the range check, then confirm or revise the provisional constants in [`EIP-SPROTECT.md`](EIP-SPROTECT.md).
+Measure the interpreter cost of `SPROTECT` and of the range check, then confirm or revise the provisional constants in [EIP-8592](EIPS/eip-8592.md).
 
 | Constant | Draft value |
 | --- | --- |

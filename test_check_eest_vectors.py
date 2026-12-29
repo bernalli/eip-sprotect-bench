@@ -38,7 +38,7 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(len(self.vectors), len(self.by_id))
         with patch.object(checker, "run_rust", side_effect=AssertionError("unexpected Rust replay")):
             self.assertEqual(checker.check(python_only=True), len(self.vectors))
-        draft = (VECTORS.parents[1] / "EIP-SPROTECT.md").read_text(encoding="utf-8")
+        draft = (VECTORS.parents[1] / "EIPS" / "eip-8592.md").read_text(encoding="utf-8")
         cases = draft.split("## Test Cases\n")[1].split("\n## ")[0]
         rows = [int(n) for n in re.findall(r"^\| (\d+) \|", cases, re.MULTILINE)]
         self.assertEqual(rows, list(range(1, 23)))

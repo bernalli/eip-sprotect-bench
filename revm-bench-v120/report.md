@@ -1,4 +1,4 @@
-# EIP-SPROTECT `revm` Benchmark Gate Report
+# EIP-8592 `revm` Benchmark Gate Report
 
 > **Status:** `real_revm` hardware evaluation — **PASS (ACD-READY)**.
 

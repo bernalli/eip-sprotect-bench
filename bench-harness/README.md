@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-# `bench-harness` — EIP-SPROTECT `B0`–`B4` Benchmark Gate & Report Emitter
+# `bench-harness` — EIP-8592 `B0`–`B4` Benchmark Gate & Report Emitter
 
 Offline Python 3.9+ (standard library only) evaluation gate and report generator for [`REVM_BENCH_PLAN.md`](../REVM_BENCH_PLAN.md). File output uses POSIX no-follow path traversal on macOS and Linux.
 

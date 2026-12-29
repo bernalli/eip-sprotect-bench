@@ -2,7 +2,7 @@
 
 # SPROTECT EEST export
 
-This CC0-1.0 kit exports all 52 canonical vectors across the 22 cases in the [draft specification](../EIP-SPROTECT.md). The opcode byte is `TBD`. `EIP-SPROTECT` is the draft fork tag used to group expectations until the activated EEST fork has a name.
+This CC0-1.0 kit exports all 52 canonical vectors across the 22 cases in [EIP-8592](../EIPS/eip-8592.md). The opcode byte is `TBD`. The pinned version 1 fixtures use `EIP-SPROTECT` as the suite identifier and provisional fork tag.
 
 Run from the repository root with Python 3.10 or later on POSIX.
 
