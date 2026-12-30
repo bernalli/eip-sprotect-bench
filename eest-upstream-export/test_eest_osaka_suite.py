@@ -2,6 +2,8 @@
 """Exercise the portable EEST package and its emitted bytecode without EEST."""
 
 import json
+import os
+import re
 import runpy
 import sys
 import unittest
@@ -19,6 +21,7 @@ with patch.object(sys, "path", [str(HERE / "tests/osaka"), str(HERE.parent), *sy
     import check_eest_vectors as reference
 
 VECTORS = export.decode_vectors(export.SOURCE.read_bytes())
+BY_ID = {vector["id"]: vector for vector in VECTORS}
 FIXTURES = json.loads((export.OUTPUT / export.JSON_NAME).read_bytes())["fixtures"]
 OPCODE = 0xB0
 
@@ -36,7 +39,7 @@ def validate_suite(vectors):
 
 
 def required_slots(vector):
-    """Enumerate write destinations independently, including unreachable tails."""
+    """Enumerate writes and completion slots independently, including unreachable tails."""
     expected = {}
 
     def visit(account, program):
@@ -47,10 +50,37 @@ def required_slots(vector):
                 owner = account if op in ("CALLCODE", "DELEGATECALL") else args[0]
                 visit(owner, args[1])
 
-    for frame in vector["transaction"]["frames"]:
+    roots = [row[2] for row in vector["post"]["exits"] if row[0] == 0]
+    for index, frame in enumerate(vector["transaction"]["frames"]):
         visit(frame["to"], frame["code"])
+        # SELFDESTRUCT ends the root successfully before its completion write.
+        completed = roots[index] == "RETURN" and all(
+            row[0] != "SELFDESTRUCT" for row in frame["code"]
+        )
+        expected[frame["to"], builder.MARKER + index] = int(completed)
     for account, slot, value in vector["post"]["storage"]:
         expected[account, int(slot, 16)] = int(value, 16)
+    return expected
+
+
+def required_accounts(vector):
+    """Derive creation and balance outcomes without the compiler. None means absent."""
+    post = vector["post"]
+    expected = {}
+    for site in FIXTURES[vector["id"]]["assertions"]["creation_sites"]:
+        created = any(row[1:] == [site["target"], "RETURN"] for row in post["exits"])
+        expected[site["target"]] = {"nonce": 1} if created else None
+    frames = vector["transaction"]["frames"]
+    pending = [row for frame in frames for row in frame["code"]]
+    while pending:
+        op, *args = pending.pop()
+        if op in reference.CALLS or op in reference.CREATES:
+            pending.extend(args[1])
+        elif op == "SELFDESTRUCT":
+            paid = args[0] in post["warmAccounts"]
+            expected[frames[0]["to"]] = {"balance": int(not paid)}
+            if paid:
+                expected[args[0]] = {"balance": 1}
     return expected
 
 
@@ -59,6 +89,15 @@ def validate_post(vector, inputs):
         slots = inputs.post.get(inputs.addresses[account], {}).get("storage", {})
         if slot not in slots or type(slots[slot]) is not int or slots[slot] != value:
             raise ValueError(f"{inputs.id}: missing or incorrect storage {account}/{slot}")
+    for account, fields in required_accounts(vector).items():
+        address = inputs.addresses[account]
+        actual = inputs.post.get(address)
+        if (
+            actual is None
+            or (address in inputs.absent) != (fields is None)
+            or any(actual.get(name) != value for name, value in (fields or {}).items())
+        ):
+            raise ValueError(f"{inputs.id}: missing or incorrect account {account}")
 
 
 class Alloc(dict):
@@ -317,6 +356,12 @@ class StateTestFiller:
                 case.assertEqual(value, 0)
             else:
                 case.assertEqual(account.storage[slot], value)
+        for owner, fields in required_accounts(vector).items():
+            account = post[addr[owner]]
+            if fields is None:
+                case.assertIsNone(account)
+            else:
+                case.assertEqual({name: getattr(account, name) for name in fields}, fields)
         for account, target in delegates.items():
             case.assertEqual(pre[addr[account]].code, b"\xef\x01\x00" + addr[target])
         for address, account in pre.items():
@@ -519,6 +564,76 @@ class OsakaSuite(unittest.TestCase):
         changed[0]["post"]["storage"] = [[1, "0xa", "0x1"]]
         with self.assertRaisesRegex(ValueError, "contents"):
             validate_suite(changed)
+
+    def test_tampered_completion_slot(self):
+        for name in ("inclusive_10", "inverted", "frame_rollback"):
+            vector = BY_ID[name]
+            for index in range(len(vector["transaction"]["frames"])):
+                with self.subTest(id=name, frame=index):
+                    inputs = builder.build_state_test_inputs(vector, opcode=OPCODE)
+                    del inputs.post[inputs.addresses[1]]["storage"][builder.MARKER + index]
+                    with self.assertRaisesRegex(ValueError, "incorrect storage"):
+                        validate_post(vector, inputs)
+
+    def test_tampered_account_outcomes(self):
+        for name, account, field in (
+            ("create_reentry", 5, "nonce"),
+            ("selfdestruct_guard", 1, "balance"),
+            ("selfdestruct_declarer", 1, "balance"),
+            ("selfdestruct_declarer", 4, "balance"),
+        ):
+            with self.subTest(id=name, account=account):
+                inputs = builder.build_state_test_inputs(BY_ID[name], opcode=OPCODE)
+                del inputs.post[inputs.addresses[account]][field]
+                with self.assertRaisesRegex(ValueError, "incorrect account"):
+                    validate_post(BY_ID[name], inputs)
+        vector = BY_ID["creation_failures_preserve_ranges"]
+        inputs = builder.build_state_test_inputs(vector, opcode=OPCODE)
+        inputs.absent.clear()
+        with self.assertRaisesRegex(ValueError, "incorrect account"):
+            validate_post(vector, inputs)
+
+    def test_bytecode_probes_detect_wrong_semantics(self):
+        # Each mutant must trip an INVALID probe emitted into the client bytecode.
+        # A None target patches the replay instance.
+        model = reference.spec
+        for name, target, attribute, wrong in (
+            ("inclusive_10", None, "_is_bound_slot", lambda *args: False),
+            ("shared_quota", None, "max_live_ranges", spec.MAX_LIVE_RANGES + 1),
+            ("cold_then_warm", None, "sprotect_gas", spec.SPROTECT_GAS - 1),
+            ("halt_discards_storage_refund", None, "sstore_bound_surcharge", 0),
+            ("cold_then_warm", model, "SLOAD_COLD", model.SLOAD_COLD - 1),
+            ("unwind_stop", model.FrameContext, "tload", lambda *args: 0),
+        ):
+            with self.subTest(id=name, mutant=attribute):
+                vector = BY_ID[name]
+                inputs = builder.build_state_test_inputs(vector, opcode=OPCODE)
+                env, pre, tx, post = builder.eest_inputs(inputs, Alloc(), TOOLS)
+                filler = StateTestFiller(self, vector, inputs, OPCODE)
+                with (
+                    patch.object(target or filler.vm, attribute, wrong),
+                    self.assertRaisesRegex(ValueError, "failed bytecode probe"),
+                ):
+                    filler(env=env, pre=pre, tx=tx, post=post)
+
+    def test_spec_parameters_match_draft(self):
+        draft = (HERE.parent / "EIPS/eip-8592.md").read_text(encoding="utf-8")
+        clean = {k: v for k, v in os.environ.items() if not k.startswith("SPROTECT_")}
+        with patch.dict(os.environ, clean, clear=True):
+            constants = runpy.run_path(spec.__file__)
+        for name in (
+            "SPROTECT_OPCODE",
+            "SPROTECT_GAS",
+            "MAX_LIVE_RANGES",
+            "SSTORE_BOUND_SURCHARGE",
+        ):
+            with self.subTest(constant=name):
+                row = re.search(rf"^\| `{name}` \| `(\w+)` \|", draft, re.MULTILINE)
+                self.assertIsNotNone(row)
+                self.assertEqual(str(constants[name]), row[1])
+        self.assertIsNone(constants["UPSTREAM_FORK"])
+        self.assertEqual(constants["MAX_CALL_DEPTH"], reference.spec.MAX_CALL_DEPTH)
+        self.assertEqual(constants["MAX_SLOT"], reference.spec.MAX_SLOT)
 
     def test_reject_invalid_contract(self):
         vector = VECTORS[0]

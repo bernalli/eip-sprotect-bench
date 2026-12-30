@@ -2,7 +2,7 @@
 
 # EIP-8592 SPROTECT state tests
 
-The January 8–12 client window covers 52 CC0-1.0 programs. Copy this entire
+This package covers 52 CC0-1.0 programs across 22 draft cases. Copy this entire
 directory, including `vectors.json`, to `tests/osaka/eip8592_sprotect/` in
 [execution-specs](https://github.com/ethereum/execution-specs) or to the
 activating fork's directory. Osaka is a staging location. The opcode remains
