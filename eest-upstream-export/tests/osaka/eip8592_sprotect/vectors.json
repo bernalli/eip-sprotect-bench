@@ -1,0 +1,2440 @@
+{
+  "license": "CC0-1.0",
+  "spec": "EIP-SPROTECT",
+  "version": 1,
+  "vectors": [
+    {
+      "case": 1,
+      "id": "inclusive_10",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xa", "0x1"]
+                ]
+              ],
+              ["RETURN"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 1,
+      "id": "inclusive_15",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ],
+              ["RETURN"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 1,
+      "id": "inclusive_20",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x14", "0x1"]
+                ]
+              ],
+              ["RETURN"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 2,
+      "id": "outside_9",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x9", "0x1"]
+                ]
+              ],
+              ["RETURN"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x9", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x9"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 2,
+      "id": "outside_21",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x15", "0x1"]
+                ]
+              ],
+              ["RETURN"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x15", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x15"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 3,
+      "id": "singleton_zero",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0x0"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x0", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 3,
+      "id": "singleton_max",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 4,
+      "id": "full_width",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x0", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x8000000000000000000000000000000000000000000000000000000000000000", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 5,
+      "id": "inverted",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x1", "0x0"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "BAD_RANGE"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 5,
+      "id": "no_wrap",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x7", "0x1"],
+                  ["SPROTECT", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0x0"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x0", "0x1"],
+                  ["SSTORE", "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0x2"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "BAD_RANGE"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x0", "0x1"],
+          [1, "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "0x2"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x0"],
+          [1, "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 3,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 6,
+      "id": "underflow_0",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "STACK_UNDERFLOW"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 0
+      }
+    },
+    {
+      "case": 6,
+      "id": "underflow_1",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x1"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "STACK_UNDERFLOW"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 0
+      }
+    },
+    {
+      "case": 7,
+      "id": "at_cap",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0x0"],
+              ["SPROTECT", "0x1", "0x1"],
+              ["SPROTECT", "0x2", "0x2"],
+              ["SPROTECT", "0x3", "0x3"],
+              ["SPROTECT", "0x4", "0x4"],
+              ["SPROTECT", "0x5", "0x5"],
+              ["SPROTECT", "0x6", "0x6"],
+              ["SPROTECT", "0x7", "0x7"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x7", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 800
+      }
+    },
+    {
+      "case": 7,
+      "id": "over_cap",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0x0"],
+              ["SPROTECT", "0x1", "0x1"],
+              ["SPROTECT", "0x2", "0x2"],
+              ["SPROTECT", "0x3", "0x3"],
+              ["SPROTECT", "0x4", "0x4"],
+              ["SPROTECT", "0x5", "0x5"],
+              ["SPROTECT", "0x6", "0x6"],
+              ["SPROTECT", "0x7", "0x7"],
+              ["SPROTECT", "0x8", "0x8"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "RANGE_CAP"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 900
+      }
+    },
+    {
+      "case": 7,
+      "id": "shared_quota",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0x0"],
+              ["SPROTECT", "0x1", "0x1"],
+              ["SPROTECT", "0x2", "0x2"],
+              ["SPROTECT", "0x3", "0x3"],
+              ["SPROTECT", "0x4", "0x4"],
+              ["SPROTECT", "0x5", "0x5"],
+              ["SPROTECT", "0x6", "0x6"],
+              ["SPROTECT", "0x7", "0x7"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0xa", "0x14"]
+                ]
+              ],
+              [
+                "CALL",
+                2,
+                [
+                  ["SPROTECT", "0xa", "0x14"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "RANGE_CAP"],
+          [1, 2, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 1000
+      }
+    },
+    {
+      "case": 8,
+      "id": "duplicates",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"],
+              ["SPROTECT", "0xa", "0x14"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "RANGE_CAP"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 900
+      }
+    },
+    {
+      "case": 8,
+      "id": "overlaps",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0x0", "0xa"],
+              ["SPROTECT", "0x1", "0xb"],
+              ["SPROTECT", "0x2", "0xc"],
+              ["SPROTECT", "0x3", "0xd"],
+              ["SPROTECT", "0x4", "0xe"],
+              ["SPROTECT", "0x5", "0xf"],
+              ["SPROTECT", "0x6", "0x10"],
+              ["SPROTECT", "0x7", "0x11"],
+              ["SPROTECT", "0x8", "0x12"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "HALT", "RANGE_CAP"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 900
+      }
+    },
+    {
+      "case": 9,
+      "id": "declarer_before_after",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              ["SSTORE", "0xa", "0x1"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xa", "0x3"]
+                ]
+              ],
+              ["SSTORE", "0xa", "0x2"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xa", "0x2"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xa"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 10,
+      "id": "noop_cold",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x7"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 10,
+      "id": "noop_warm",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SLOAD", "0xf"],
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x7"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [2100],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 11,
+      "id": "delegatecall",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 11,
+      "id": "callcode",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CALLCODE",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 11,
+      "id": "storage_address",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0xa", "0x14"],
+                  [
+                    "DELEGATECALL",
+                    2,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ],
+                  [
+                    "CALL",
+                    3,
+                    [
+                      ["SSTORE", "0xf", "0x2"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [2, 3, "RETURN"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [3, "0xf", "0x2"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [3, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 12,
+      "id": "self_call",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CALL",
+                1,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 12,
+      "id": "module_reentry",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  [
+                    "CALL",
+                    1,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 13,
+      "id": "indirect_reentry",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CALL",
+                2,
+                [
+                  ["SSTORE", "0xf", "0x1"],
+                  [
+                    "CALL",
+                    1,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 2, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [2, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [2, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 14,
+      "id": "erc1271_write_verify_restore",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x8"],
+                  [
+                    "CALL",
+                    4,
+                    [
+                      ["SSTORE", "0x1", "0x1"]
+                    ]
+                  ],
+                  ["SSTORE", "0xf", "0x7"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 15,
+      "id": "nested_union",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0x1e", "0x28"],
+                  [
+                    "DELEGATECALL",
+                    3,
+                    [
+                      ["SSTORE", "0x23", "0x1"]
+                    ]
+                  ],
+                  [
+                    "DELEGATECALL",
+                    3,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "unwind_stop",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0x1e", "0x28"],
+                  ["SSTORE", "0x63", "0x1"],
+                  ["TSTORE", "0xf", "0x3"],
+                  ["STOP"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x23", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [1, 1, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x23", "0x1"],
+          [1, "0x63", "0x1"]
+        ],
+        "transient": [
+          [1, "0xf", "0x3"]
+        ],
+        "warmSlots": [
+          [1, "0x23"],
+          [1, "0x63"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "unwind_return",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0x1e", "0x28"],
+                  ["SSTORE", "0x63", "0x1"],
+                  ["TSTORE", "0xf", "0x3"],
+                  ["RETURN"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x23", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [1, 1, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x23", "0x1"],
+          [1, "0x63", "0x1"]
+        ],
+        "transient": [
+          [1, "0xf", "0x3"]
+        ],
+        "warmSlots": [
+          [1, "0x23"],
+          [1, "0x63"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "unwind_revert",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0x1e", "0x28"],
+                  ["SSTORE", "0x63", "0x1"],
+                  ["TSTORE", "0xf", "0x3"],
+                  ["REVERT"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x23", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "REVERT"],
+          [1, 1, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x23", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x23"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "unwind_halt",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SPROTECT", "0x1e", "0x28"],
+                  ["SSTORE", "0x63", "0x1"],
+                  ["TSTORE", "0xf", "0x3"],
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x23", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x23", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x23"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "root_revert",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x23", "0x1"],
+                  ["TSTORE", "0xf", "0x3"]
+                ]
+              ],
+              ["REVERT"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [0, 1, "REVERT"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 17,
+      "id": "static_cleanup",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "STATICCALL",
+                1,
+                [
+                  ["SPROTECT", "0xa", "0x14"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 17,
+      "id": "static_inverted",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "STATICCALL",
+                1,
+                [
+                  ["SPROTECT", "0x5", "0x4"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "BAD_RANGE"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 17,
+      "id": "static_cap",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "STATICCALL",
+                1,
+                [
+                  ["SPROTECT", "0x0", "0x0"],
+                  ["SPROTECT", "0x1", "0x1"],
+                  ["SPROTECT", "0x2", "0x2"],
+                  ["SPROTECT", "0x3", "0x3"],
+                  ["SPROTECT", "0x4", "0x4"],
+                  ["SPROTECT", "0x5", "0x5"],
+                  ["SPROTECT", "0x6", "0x6"],
+                  ["SPROTECT", "0x7", "0x7"],
+                  ["SPROTECT", "0xa", "0x14"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "RANGE_CAP"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 900
+      }
+    },
+    {
+      "case": 17,
+      "id": "static_write",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "STATICCALL",
+                1,
+                [
+                  ["SPROTECT", "0xa", "0x14"],
+                  ["SSTORE", "0x15", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "STATIC_WRITE"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 17,
+      "id": "static_transient",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              [
+                "STATICCALL",
+                1,
+                [
+                  ["SPROTECT", "0xa", "0x14"],
+                  [
+                    "DELEGATECALL",
+                    3,
+                    [
+                      ["TSTORE", "0xf", "0x3"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "STATIC_WRITE"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 18,
+      "id": "transient_allowed",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["TSTORE", "0xf", "0x7"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [
+          [1, "0xf", "0x7"]
+        ],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 18,
+      "id": "transient_rollback",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["TSTORE", "0xf", "0x7"],
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 19,
+      "id": "selfdestruct_guard",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SELFDESTRUCT", 4]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_ACCOUNT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 19,
+      "id": "selfdestruct_declarer",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              ["SELFDESTRUCT", 4],
+              ["SSTORE", "0xf", "0x1"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1, 4],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 20,
+      "id": "shared_delegate",
+      "pre": {
+        "storage": [
+          [1, "0xf", "0x7"]
+        ],
+        "delegations": [
+          [1, 3],
+          [2, 3]
+        ]
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CALL",
+                2,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                4,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 2, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x7"],
+          [2, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [2, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 21,
+      "id": "transaction_frames",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              ["TSTORE", "0xf", "0x3"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          },
+          {
+            "to": 1,
+            "code": [
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"],
+          [1, 1, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 21,
+      "id": "frame_rollback",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              ["SSTORE", "0xf", "0x1"]
+            ]
+          },
+          {
+            "to": 1,
+            "code": [
+              ["SLOAD", "0xf"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x2"],
+                  ["SSTORE", "0x23", "0x1"]
+                ]
+              ],
+              ["REVERT"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "RETURN"],
+          [1, 1, "RETURN"],
+          [0, 1, "REVERT"]
+        ],
+        "storage": [
+          [1, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 4,
+        "sloadGas": [100],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 22,
+      "id": "cold_then_warm",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xf", "0xf"],
+              ["SLOAD", "0xf"],
+              ["SLOAD", "0xf"]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [2100, 100],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 13,
+      "id": "create_isolated_storage",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CREATE",
+                5,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 5, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [5, "0xf", "0x1"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [5, "0xf"]
+        ],
+        "warmAccounts": [0, 1, 5],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 13,
+      "id": "create_reentry",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CREATE2",
+                5,
+                [
+                  [
+                    "CALL",
+                    1,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 5, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1, 5],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 100
+      }
+    },
+    {
+      "case": 15,
+      "id": "create_nested_protection",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CREATE",
+                5,
+                [
+                  ["SPROTECT", "0xa", "0x14"],
+                  [
+                    "DELEGATECALL",
+                    3,
+                    [
+                      ["SSTORE", "0xf", "0x1"]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [2, 5, "HALT", "PROTECTED_SLOT"],
+          [1, 5, "RETURN"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1, 5],
+        "persistentAccesses": 0,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "creation_failures_preserve_ranges",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "CREATE2",
+                6,
+                [
+                  ["SPROTECT", "0xa", "0x14"],
+                  ["SSTORE", "0x15", "0x1"],
+                  ["TSTORE", "0x15", "0x3"],
+                  ["REVERT"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ],
+              [
+                "CREATE2",
+                5,
+                [
+                  ["STOP"]
+                ]
+              ],
+              [
+                "CREATE2",
+                5,
+                [
+                  ["STOP"]
+                ]
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "post": {
+        "exits": [
+          [1, 6, "REVERT"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 5, "RETURN"],
+          [1, 5, "HALT", "CREATE_COLLISION"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [],
+        "warmAccounts": [0, 1, 5, 6],
+        "persistentAccesses": 1,
+        "sloadGas": [],
+        "sprotectGas": 200
+      }
+    },
+    {
+      "case": 16,
+      "id": "halt_discards_storage_refund",
+      "pre": {
+        "storage": [
+          [1, "0x9", "0x7"],
+          [1, "0xf", "0x7"],
+          [1, "0x15", "0x7"]
+        ],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x15", "0x0"]
+                ],
+                10000
+              ],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0x9", "0x0"],
+                  ["SSTORE", "0xf", "0x0"]
+                ],
+                10000
+              ]
+            ]
+          }
+        ],
+        "gas": 40000
+      },
+      "post": {
+        "exits": [
+          [1, 1, "RETURN"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [
+          [1, "0x9", "0x7"],
+          [1, "0xf", "0x7"]
+        ],
+        "transient": [],
+        "warmSlots": [
+          [1, "0x15"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [],
+        "sprotectGas": 100,
+        "frameGas": [
+          [10000, 4980, 4800],
+          [10000, 0, 4800],
+          [40000, 24880, 4800]
+        ],
+        "refund": 4800
+      }
+    },
+    {
+      "case": 11,
+      "id": "halt_burns_capped_gas",
+      "pre": {
+        "storage": [],
+        "delegations": []
+      },
+      "transaction": {
+        "sender": 0,
+        "frames": [
+          {
+            "to": 1,
+            "code": [
+              ["SPROTECT", "0xa", "0x14"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ],
+                5000
+              ],
+              ["SLOAD", "0xf"],
+              [
+                "DELEGATECALL",
+                3,
+                [
+                  ["SSTORE", "0xf", "0x1"]
+                ],
+                30000
+              ],
+              ["SLOAD", "0xf"]
+            ]
+          }
+        ],
+        "gas": 20000
+      },
+      "post": {
+        "exits": [
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [1, 1, "HALT", "PROTECTED_SLOT"],
+          [0, 1, "RETURN"]
+        ],
+        "storage": [],
+        "transient": [],
+        "warmSlots": [
+          [1, "0xf"]
+        ],
+        "warmAccounts": [0, 1],
+        "persistentAccesses": 2,
+        "sloadGas": [2100, 100],
+        "sprotectGas": 100,
+        "frameGas": [
+          [5000, 0, 0],
+          [12600, 0, 0],
+          [20000, 100, 0]
+        ],
+        "refund": 0
+      }
+    }
+  ]
+}
