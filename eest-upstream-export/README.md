@@ -13,7 +13,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s eest-upstream-export -
 ruff check --isolated --no-cache eest-upstream-export
 ```
 
-The tests also run under `pytest`. The local `conftest.py` excludes `generated/` from collection because that module needs the EEST packages.
+The tests also run under `pytest`. The local `conftest.py` excludes `generated/` and `tests/` from collection because the upstream modules need EEST. The offline validator exercises the same parameter IDs and filler entry point with a mock allocation and a bytecode replay.
 
 The exporter uses the standard library. `--source` and `--output-dir` override the default paths. The exporter checks the suite metadata, exact vector count, and a fingerprint of normalized JSON covering every input, field type, and expectation. Duplicate keys, changed values, and reordered vectors fail validation. `--check` compares both artifact files byte-for-byte without writing. Writes traverse directories through no-follow `dir_fd` opens using `O_SEARCH` or `O_PATH` where available, then atomically replace each file. Parent traversal, symlinks, `.env*` path components, and output aliases of the source are refused.
 
@@ -30,6 +30,4 @@ The `assertions` object records the call-depth bounds of 0 through 1024 and the 
 
 ## Port to an activated fork
 
-1. Copy the generated Python module into the fork's test directory and set `EXPERIMENTAL_OPCODE` and `UPSTREAM_FORK` to the assigned byte and activated EEST fork name. Adjust the `ethereum_test_tools` import if the target checkout exposes the EEST types under another package name.
-2. Implement `build_state_test_inputs` with the fork's EEST types. Allocate concrete accounts, map inline branches to bytecode, derive `CREATE` and `CREATE2` addresses, and use the fork's frame-transaction type for the two EIP-8141 vectors. Translate the sparse persistent storage expectations to account assertions, including explicit zero checks where writes must be blocked or rolled back.
-3. Use fork-appropriate probes or trace assertions for inner frame outcomes, transient state, warm accesses, gas, and refunds. Account for intrinsic gas and bytecode overhead when checking model gas observations against client execution. Keep the 52 parameter IDs so the filled tests map back to the canonical suite.
+Copy the [complete state-test package](tests/osaka/eip8592_sprotect/) into the target fork directory. Its guide covers activation, probe slots and client trace comparisons. The generated skeleton remains available for custom adapters. The offline validator checks the portable JSON copy against the canonical source and the generated manifest.

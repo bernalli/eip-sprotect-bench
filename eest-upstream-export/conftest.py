@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: CC0-1.0
-"""Keep local pytest runs off the generated module, which imports the EEST packages."""
+"""Collect the offline validators here and the EEST modules upstream."""
 
-collect_ignore = ["generated"]
+collect_ignore = ["generated", "tests"]
